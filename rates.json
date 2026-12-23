@@ -1,0 +1,128 @@
+{
+  "checked": "2026-12-23",
+  "currency": "USD",
+  "groupFactors": {
+    "default": "1",
+    "Claude-Code-2": "1.666686",
+    "Claude-Code-3": "2.5500085",
+    "AWS-Bedrock-2": "3.333371"
+  },
+  "models": [
+    {
+      "id": "claude-sonnet-5-6",
+      "input": "0.882350",
+      "output": "4.411750",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "ok",
+        "AWS-Bedrock-2": "unlisted"
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "input": "1.76470",
+      "output": "8.82350",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "ok",
+        "AWS-Bedrock-2": "unlisted"
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "input": "0.882350",
+      "output": "4.411750",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "input": "1.76470",
+      "output": "8.82350",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "input": "0.073530",
+      "output": "0.367650",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "input": "3.5294",
+      "output": "17.6470",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "ok",
+        "AWS-Bedrock-2": "unlisted"
+      }
+    },
+    {
+      "id": "claude-fable-5-1",
+      "input": "7.3530",
+      "output": "36.7650",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "verify"
+      }
+    },
+    {
+      "id": "claude-sonnet-5",
+      "input": "0.4412",
+      "output": "2.2060",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-opus-5",
+      "input": "1.1030",
+      "output": "5.5150",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-fable-5",
+      "input": "4.411750",
+      "output": "22.058750",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    }
+  ],
+  "sources": [
+    "https://www.keyoapi.xyz/api/pricing",
+    "https://www.keyoapi.xyz/brand/calculator-group-rates.json",
+    "https://www.keyoapi.xyz/brand/cost-calculator.js",
+    "https://www.keyoapi.xyz/claude-api-pricing"
+  ]
+}

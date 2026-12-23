@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare Claude API cost across ten KeyoAPI model IDs and four billing groups. Check the difference from a real debit or export a CSV. No API key required.">
+<title>Claude API cost by billing group · KeyoAPI</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17243a;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1060px,92%);margin:auto;padding:24px 0 42px}header,.row,.key,.actions,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:40px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.4px}.logo{width:32px;height:32px;color:#fff;background:#20365e;display:grid;place-items:center;border-radius:9px}.tag,small,label,footer,.sub,.key{font-size:14px;color:#516176}.tag{font-size:12px;letter-spacing:1.5px;font-weight:750;color:#147163}button,input{font:inherit;color:inherit}button{border:1px solid #c9d3de;background:white;border-radius:9px;font-size:14px;padding:8px 13px;cursor:pointer;font-weight:600}button:hover{background:#e5f2f0}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #35977b;outline-offset:3px}button:disabled{opacity:.4}h1{font-size:clamp(29px,4vw,44px);letter-spacing:-1.5px;line-height:1.16;margin:10px 0}h2{font-size:19px;margin:0 0 16px;letter-spacing:-.4px}p{margin:0 0 16px}.sub{font-size:16px;margin:0 0 27px}.grid{display:grid;grid-template-columns:minmax(295px,34%) 1fr;gap:18px}.box{border:1px solid #dbe2e9;border-radius:18px;padding:24px;background:#fff;min-width:0;box-shadow:0 5px 18px #1e304406}.fields{display:grid;gap:14px}label{font-weight:600;display:block}input{margin-top:5px;width:100%;min-width:0;font-size:18px;font-weight:550;background:#fafbfd;border:1px solid #ced9e3;color:#13243c;padding:9px 11px;border-radius:8px}input[aria-invalid=true]{border-color:#bf4029}#error{font-size:14px;color:#ab301a;margin:8px 0}.actions{justify-content:flex-start;gap:7px}.actions button{font-size:13px;padding:6px 10px}.key{justify-content:flex-start;gap:20px}.key b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.paid{background:#3857bc}.bonus{background:#15917e}.band{margin-top:22px}.row{gap:5px}code{font:600 14px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.debit{font-size:23px;font-weight:720;color:#2848a8;overflow-wrap:anywhere}.rail{display:flex;height:16px;margin:10px 0 7px;background:#edf1f6;border-radius:5px;overflow:hidden}.rail span{display:block}.split{font-size:13px;color:#536278;overflow-wrap:anywhere}.verdict{background:#e9f6f1;border-radius:12px;color:#144c44;padding:15px 17px;margin-top:23px}.verdict strong{font-size:18px;line-height:1.4}.verdict p{margin:5px 0 0;font-size:14px}.primary{background:#20365e;color:white;border:0}.primary:hover{background:#314b76}.bottom{margin:19px 0 0}.bottom h2{margin:0}table{width:100%;border-collapse:collapse;line-height:1.4;font-size:14px;margin:14px 0 17px}td,th{text-align:right;border-bottom:1px solid #e2e8ef;padding:10px 0 10px 10px}th{font-weight:600;color:#516176}td:first-child,th:first-child{text-align:left;padding-left:0}td:first-child{width:55%}td{vertical-align:top}.method{max-width:92ch;color:#516176;font-size:14px;margin-bottom:0}footer{margin:22px 0}a{color:#294eac;text-underline-offset:3px}.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:13px}#plot[hidden]{display:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.fields label{min-width:0;display:flex;flex-direction:column;justify-content:space-between}.box{padding:17px}header{margin-bottom:26px}.debit{font-size:20px}.top{align-items:flex-start}code{font-size:13px}td:first-child{width:49%}.key{gap:12px}h1{letter-spacing:-.8px}th{font-size:12px}#results{min-height:260px}}
+
+select{width:100%;font:inherit;font-size:16px;color:#13243c;border:1px solid #ced9e3;padding:10px;border-radius:8px;background:#fafbfd;margin-top:5px}
+.hero{background:#192d4c;color:white;padding:16px 18px;border-radius:12px;margin:2px 0 17px;overflow-wrap:anywhere}.hero strong{display:block;font-size:32px;line-height:1.35;letter-spacing:-1px}.hero small{color:#d2e2fa}.hero p{font-size:14px;margin:3px 0 0}.band{margin-top:18px}.band strong{font-size:18px}.split{overflow-wrap:anywhere}.inputBar{background:#4962bb}.outputBar{background:#159586}.rail{height:13px;margin:5px 0}.field{grid-column:1/-1}.bad{font-size:14px;color:#8c5314}.active{background:#e5f6f0;color:#105e50;font-weight:700}.bottom td:first-child{width:35%;padding-left:5px}.bottom th:first-child{padding-left:5px}.bottom td{padding-right:5px;overflow-wrap:anywhere}#error{margin-top:12px}.row code{max-width:100%}.top h2{margin:0}.fields{margin-top:16px;gap:12px}.actions{margin-top:12px}button:disabled{opacity:.45}.method{margin-top:12px}
+@media(max-width:760px){.bottom table{table-layout:fixed;font-size:12px}.bottom td,.bottom th{padding:9px 3px;overflow-wrap:anywhere}.bottom code{font-size:12px}.fields{gap:8px}.box{padding:14px}.bottom th:first-child{width:34%}.hero strong{font-size:25px}.brand{font-size:14px}}
+</style></head><body><main>
+<header><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><path stroke="#52dbc0" d="M19 12h1"/></svg></span>KeyoAPI <span class="muted">/ Claude cost lab</span></div><button id="lang">中文</button></header>
+<div class="tag" id="date"></div>
+<h1 data-en="Claude API cost by billing group" data-zh="Claude API 分组费用对比"></h1>
+<p class="sub" data-en="Compare KeyoAPI rates for the same workload. Your key and billing group stay unchanged." data-zh="按同一组用量比较 KeyoAPI 费用。这里的选择不会改变密钥或实际计费分组。"></p>
+<noscript>Please enable JavaScript for local calculations.</noscript>
+<div class="grid">
+<section class="box"><div class="top"><h2 data-en="Workload" data-zh="用量设置"></h2><button id="reset" data-en="Reset" data-zh="重置"></button></div>
+<div class="fields">
+<label class="field"><span data-en="Model ID" data-zh="模型 ID"></span><select id="model"></select></label>
+<label class="field"><span data-en="Group on your key" data-zh="你的密钥分组"></span><select id="group"></select></label>
+<label><span data-en="Requests" data-zh="请求次数"></span><input id="calls" value="1000" inputmode="numeric"></label>
+<label><span data-en="Input tokens per request" data-zh="每次输入 token"></span><input id="in" value="2000" inputmode="numeric"></label>
+<label><span data-en="Output tokens per request" data-zh="每次输出 token"></span><input id="out" value="500" inputmode="numeric"></label>
+<label><span data-en="Actual total (USD, optional)" data-zh="实际总扣费（美元，选填）"></span><input id="actual" inputmode="decimal" placeholder="—"></label></div>
+<div class="actions"><button id="short" data-en="Short replies" data-zh="短回复"></button><button id="long" data-en="Long outputs" data-zh="长输出"></button><button id="one" data-en="One request" data-zh="单次"></button></div>
+<div id="error" role="alert"></div>
+<small data-en="No API calls. Inputs stay on this device." data-zh="不调用 API，输入内容仅在本机使用。"></small></section>
+<section class="box" id="results"><div class="top"><h2 data-en="Group comparison" data-zh="同一型号比较分组"></h2><button class="primary" id="export" data-en="Export CSV ↓" data-zh="导出 CSV ↓"></button></div>
+<div id="plot" style="margin-top:15px"><div class="hero" aria-live="polite"><div class="row"><small id="name"></small><small id="factor"></small></div><strong id="total"></strong><small id="split"></small><p id="diff"></p></div>
+<div class="key"><span><b class="inputBar"></b><span data-en="Input" data-zh="输入费用"></span></span><span><b class="outputBar"></b><span data-en="Output" data-zh="输出费用"></span></span><span data-en="Total USD" data-zh="合计美元"></span></div><div id="bands"></div></div></section>
+</div>
+<section class="box bottom" id="ranking"><div class="top"><h2 id="heading"></h2><small data-en="Rates per million tokens · USD" data-zh="单价为美元 / 百万 token"></small></div>
+<table><thead><tr><th data-en="Model ID" data-zh="模型 ID"></th><th data-en="Input rate" data-zh="输入单价"></th><th data-en="Output rate" data-zh="输出单价"></th><th data-en="Total" data-zh="总费用"></th></tr></thead><tbody id="models"></tbody></table>
+<p class="method" data-en="Check rate means a tiered listing lacks a confirmed flat rate for that group. Unlisted means the model has no entry for the group. Both stay blank in the CSV." data-zh="“需核价”表示多档价格中尚未确认该分组的固定费率。“未列出”表示型号没有列出该分组。两者在导出的表格中都保留价格空白。"></p></section>
+<footer><p data-en="Total = requests × (input tokens × input rate + output tokens × output rate) ÷ 1,000,000. Prices already include the group multiplier. KeyoAPI gateway snapshot, excluding caching, individual discounts, extra fees and settlement rounding. Verify your group before use." data-zh="总费用 = 请求数 ×（每次输入量 × 输入单价 + 每次输出量 × 输出单价）÷ 1,000,000。单价已含分组倍率。这里采用 KeyoAPI 网关报价快照，不含缓存调整、特殊折扣、其他费用和结算取整。使用前请核对实际分组。"></p>
+<p data-en="For a bill check, enter the actual debit for the same model, group and usage. Standard Claude IDs use recharge balance. Outputs can vary between models." data-zh="对账时请填入相同型号、分组和用量下的实际扣款。标准 Claude 型号使用充值余额，不同型号输出可能不同。"></p>
+<div class="links"><a href="https://www.keyoapi.xyz/claude-api-pricing?utm_source=github&amp;utm_medium=community&amp;utm_campaign=claude_group_cost&amp;utm_content=cost_lab" data-en="Check KeyoAPI rates ↗" data-zh="核对 KeyoAPI 价格 ↗"></a><a href="https://www.keyoapi.xyz/cost-calculator" data-en="Live calculator ↗" data-zh="官网计算器 ↗"></a><a href="https://github.com/kopsail521-ui/keyoapi-claude-cost-lab" data-en="Data and method ↗" data-zh="数据和算法 ↗"></a></div></footer></main>
+<script id="rates" type="application/json">{
+  "checked": "2026-12-23",
+  "currency": "USD",
+  "groupFactors": {
+    "default": "1",
+    "Claude-Code-2": "1.666686",
+    "Claude-Code-3": "2.5500085",
+    "AWS-Bedrock-2": "3.333371"
+  },
+  "models": [
+    {
+      "id": "claude-sonnet-5-6",
+      "input": "0.882350",
+      "output": "4.411750",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "ok",
+        "AWS-Bedrock-2": "unlisted"
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "input": "1.76470",
+      "output": "8.82350",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "ok",
+        "AWS-Bedrock-2": "unlisted"
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "input": "0.882350",
+      "output": "4.411750",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "input": "1.76470",
+      "output": "8.82350",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "input": "0.073530",
+      "output": "0.367650",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "input": "3.5294",
+      "output": "17.6470",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "ok",
+        "AWS-Bedrock-2": "unlisted"
+      }
+    },
+    {
+      "id": "claude-fable-5-1",
+      "input": "7.3530",
+      "output": "36.7650",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "verify"
+      }
+    },
+    {
+      "id": "claude-sonnet-5",
+      "input": "0.4412",
+      "output": "2.2060",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-opus-5",
+      "input": "1.1030",
+      "output": "5.5150",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    },
+    {
+      "id": "claude-fable-5",
+      "input": "4.411750",
+      "output": "22.058750",
+      "groups": {
+        "default": "ok",
+        "Claude-Code-2": "ok",
+        "Claude-Code-3": "verify",
+        "AWS-Bedrock-2": "ok"
+      }
+    }
+  ],
+  "sources": [
+    "https://www.keyoapi.xyz/api/pricing",
+    "https://www.keyoapi.xyz/brand/calculator-group-rates.json",
+    "https://www.keyoapi.xyz/brand/cost-calculator.js",
+    "https://www.keyoapi.xyz/claude-api-pricing"
+  ]
+}
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), rates=JSON.parse(el('rates').textContent);
+const groups=Object.keys(rates.groupFactors), fields=['calls','in','out','actual'];
+let zh=location.hash==='#zh', csv='';
+const t=(a,b)=>zh?b:a;
+const money=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:x>0&&x<0.01?12:6});
+const price=x=>Number(x.toPrecision(12));
+function compute(m,g,c,i,o){
+ const status=m.groups[g],factor=Number(rates.groupFactors[g]);
+ if(status!=='ok')return {status};
+ const a=price(Number(m.input)*factor),b=price(Number(m.output)*factor);
+ const x=a*c*i/1e6,y=b*c*o/1e6;
+ return {status,a,b,x,y,total:x+y,factor};
+}
+const why=s=>s==='verify'?t('Check rate','需核价'):t('Unlisted','未列出');
+function render(){
+ const [c,i,o,bill]=fields.map(k=>el(k).value.trim());
+ const valid=[c,i,o].map(v=>/^\d{1,8}$/.test(v)&&Number(v)<=10000000);
+ valid[0]=valid[0]&&Number(c)>0;
+ if(!Number(i)&&!Number(o))valid[1]=valid[2]=false;
+ valid.push(bill===''||/^\d{1,10}(\.\d{1,10})?$/.test(bill));
+ fields.forEach((k,j)=>el(k).setAttribute('aria-invalid',String(!valid[j])));
+ const ok=valid.every(Boolean);
+ el('ranking').hidden=el('plot').hidden=el('export').disabled=!ok;
+ csv='';
+ el('error').textContent=ok?'':!valid[3]?t('Enter a nonnegative amount with up to 10 whole and 10 decimal digits.','请填非负金额，整数和小数最多各 10 位。'):t('Use whole counts up to 10 million. Requests and total tokens must be positive.','请填不超过一千万的非负整数。请求次数和总用量须大于零。');
+ if(!ok)return;
+ const model=rates.models.find(m=>m.id===el('model').value),group=el('group').value;
+ const quote=(m,g)=>compute(m,g,Number(c),Number(i),Number(o)),chosen=quote(model,group);
+ el('name').textContent=model.id+'  /  '+group;
+ el('factor').textContent=chosen.status==='ok'?'× '+chosen.factor:'—';
+ el('total').textContent=chosen.status==='ok'?money(chosen.total):why(chosen.status);
+ const parts=r=>t('Input ','输入 ')+money(r.x)+t(' · Output ',' · 输出 ')+money(r.y);
+ el('split').textContent=chosen.status==='ok'?parts(chosen):t('Check this group in the catalog before estimating.','请在价格目录核对该分组。');
+ const delta=Number(bill)-chosen.total;
+ el('diff').textContent=chosen.status!=='ok'?'':bill!==''?t('Actual minus estimate  ','实际扣费减估算值  ')+(delta< -1e-12?'−':'+')+money(Math.abs(delta)<1e-12?0:Math.abs(delta)):t('Per request  ','每次请求  ')+money(chosen.total/Number(c));
+ const rows=groups.map(g=>[g,quote(model,g)]);
+ const max=Math.max(...rows.map(([,r])=>r.total||0));
+ el('bands').innerHTML=rows.map(([g,r])=>'<div class="band"><div class="row"><code>'+g+(g===group?' ✓':'')+'</code>'+(r.status==='ok'?'<strong>'+money(r.total)+'</strong>':'<span class="bad">'+why(r.status)+'</span>')+'</div>'+(r.status==='ok'?'<div class="rail" aria-hidden="true"><span class="inputBar" style="width:'+100*r.x/max+'%"></span><span class="outputBar" style="width:'+100*r.y/max+'%"></span></div><div class="split">'+parts(r)+'</div>':'')+'</div>').join('');
+ el('heading').textContent=t('Model comparison · ','分组内型号对比 · ')+group;
+ el('models').innerHTML=rates.models.map(m=>[m,quote(m,group)]).sort((a,b)=>(a[1].total??Infinity)-(b[1].total??Infinity)).map(([m,r])=>'<tr class="'+(m===model?'active':'')+'"><td><code>'+m.id+'</code></td>'+(r.status==='ok'?'<td>'+money(r.a)+'</td><td>'+money(r.b)+'</td><td>'+money(r.total)+'</td>':'<td colspan="3" class="bad">'+why(r.status)+'</td>')+'</tr>').join('');
+ csv='snapshot,model,group,status,calls,input_each,output_each,group_factor,input_per_million,output_per_million,input_usd,output_usd,total_usd\n'+rates.models.flatMap(m=>groups.map(g=>{
+  const r=quote(m,g);return [rates.checked,m.id,g,r.status,Number(c),Number(i),Number(o),...(r.status==='ok'?[r.factor,r.a,r.b,r.x.toFixed(12),r.y.toFixed(12),r.total.toFixed(12)]:Array(6).fill(''))].join(',');
+ })).join('\n')+'\n';
+}
+function language(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.querySelectorAll('[data-en]').forEach(e=>e.textContent=t(e.dataset.en,e.dataset.zh));
+ el('lang').textContent=t('中文','English');el('date').textContent=t('OFFLINE ESTIMATE  /  USD  /  ','离线估算  /  美元  /  ')+rates.checked;
+ render();
+}
+function setUsage(c,i,o){[c,i,o,''].forEach((v,j)=>el(fields[j]).value=String(v));render()}
+el('model').innerHTML=rates.models.map(m=>'<option>'+m.id+'</option>').join('');
+el('group').innerHTML=groups.map(g=>'<option>'+g+'</option>').join('');
+el('lang').onclick=()=>{zh=!zh;language()};
+el('reset').onclick=()=>{el('model').value=rates.models[0].id;el('group').value='default';setUsage(1000,2000,500)};
+el('short').onclick=()=>setUsage(1000,1000,100);
+el('long').onclick=()=>setUsage(1000,2000,2000);
+el('one').onclick=()=>setUsage(1,el('in').value,el('out').value);
+for(const id of ['model','group',...fields])el(id).oninput=()=>{if(id!=='actual')el('actual').value='';render()};
+el('export').onclick=()=>{if(!csv)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='claude-groups-'+rates.checked+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+language();
+
+</script></body></html>
